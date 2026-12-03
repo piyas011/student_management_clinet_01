@@ -22,6 +22,7 @@ import {
 } from "@/components/ui/card"
 import { Avatar, AvatarFallback } from "@/components/ui/avatar"
 import { Badge } from "@/components/ui/badge"
+import DeleteStudent from "@/components/students/DeleteStudent"
 
 // Reusable Information Component
 const InfoItem = ({ label, value, icon: Icon }) => {
@@ -105,12 +106,20 @@ const StudentDetailsPage = async ({ params }) => {
             </p>
           </div>
 
-          <Link href={"/students/edit"}>
-            <Button variant="outline">
-              <Pencil className="mr-2 h-4 w-4" />
-              Edit Student
-            </Button>
-          </Link>
+          <div className="flex w-full flex-wrap items-center gap-2 sm:w-auto">
+            <Link href={`/students/${studentId}/edit`} className="flex-1 sm:flex-none">
+              <Button variant="outline" className="w-full sm:w-fit">
+                <Pencil className="mr-2 h-4 w-4" />
+                Edit Student
+              </Button>
+            </Link>
+
+            <DeleteStudent
+              studentId={studentId}
+              studentName={student.name}
+              className="w-full sm:w-fit"
+            />
+          </div>
         </div>
 
         {/* Profile Card */}
